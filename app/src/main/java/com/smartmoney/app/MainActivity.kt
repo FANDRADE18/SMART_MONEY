@@ -11,9 +11,9 @@ import android.os.Bundle
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import androidx.activity.ComponentActivity
+import android.app.Activity
 
-class MainActivity : ComponentActivity() {
+class MainActivity : Activity() {
     private val channelId = "smart_money_savings"
 
     override fun onCreate(savedInstanceState: Bundle?) {

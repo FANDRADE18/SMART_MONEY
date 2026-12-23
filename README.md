@@ -19,7 +19,23 @@ Proyecto Android WebView con interfaz futurista JARVIS, menú hamburguesa Glassm
 - Nunca introduzcas número completo de tarjeta, CVV, NIP ni contraseñas bancarias. Se usan solamente los últimos cuatro dígitos.
 
 ## Compilar APK
-Abre el proyecto en Android Studio, sincroniza Gradle y selecciona **Build > Build Bundle(s) / APK(s) > Build APK(s)**. Para distribuirlo, genera una firma desde **Build > Generate Signed Bundle / APK**.
+
+### APK de depuración instalable
+
+Se requiere Java 17 y Android SDK Platform 35 (Android Build Tools 35.0.0). El wrapper descarga Gradle 8.9 con verificación SHA-256; no es necesario instalar Gradle por separado.
+
+- **Linux/macOS:** `./gradlew assembleDebug`
+- **Windows:** `gradlew.bat assembleDebug`
+
+El APK se genera en `app/build/outputs/apk/debug/app-debug.apk`. Es un APK de depuración firmado automáticamente con una clave de depuración, listo para instalar en un dispositivo de prueba. Si Android bloquea la instalación, habilita la instalación de aplicaciones desde esa fuente.
+
+### Compilación automática
+
+El flujo de GitHub Actions `.github/workflows/build-apk.yml` compila el APK en cada push a una rama o pull request a `main`, y también puede iniciarse manualmente desde **Actions > Build Android APK > Run workflow**. Descarga `smart-money-debug-apk` en los artefactos de la ejecución completada.
+
+### APK de distribución
+
+Para publicar la aplicación, genera un APK de lanzamiento firmado con una clave de firma propia desde Android Studio (**Build > Generate Signed Bundle / APK**). No distribuyas un APK de depuración como versión final ni compartas la clave privada de firma.
 
 ## Actualización del módulo de tarjetas
 - El campo principal ahora es **crédito disponible**; el límite total se conserva fijo y el crédito utilizado se calcula como límite menos disponible.
